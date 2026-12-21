@@ -22,7 +22,9 @@ Fix regressions in scope and repeat the affected checks. Leave a reproducible ex
 
 Run `disinfect` if available. Otherwise reread the diff and remove obsolete scaffolding, redundant checks and leftover debugging while preserving external contracts. Rerun the affected tests and project checks. Repeat the proof whenever behavior changes.
 
-Commit and push the intended changes without bypassing hooks. Update the existing pull request or open one following the repository's template. Include the user-visible result and how you verified it. If you cannot publish, give the user the local result and explain what remains.
+Commit and push the intended changes without bypassing hooks. Update the existing pull request or open one following the repository's template. Include the user-visible result and how you verified it.
+
+If you cannot publish, continue the review and verification locally. Skip unavailable remote steps and report what remains unpublished.
 
 ## Review the change
 
@@ -38,7 +40,9 @@ Stop when a round needs no changes or you reach the limit. Report any unresolved
 
 ## Check the final revision
 
-Confirm which commit the pull request currently points to. Wait for its checks and inspect any failures. Fix failures caused by this change, retest and push. Review behavior changes within the round limit. After every push, check the new revision again.
+Confirm that the pull request head matches the revision you reviewed and includes all intended edits. A passing run on an older commit cannot verify unpublished changes. If someone else updated the branch, inspect the new diff before relying on earlier evidence.
+
+Wait for checks on the current commit and inspect any failures. Fix failures caused by this change, retest and push. Review behavior changes within the round limit. After every push, check the new revision again.
 
 For a suspected infrastructure failure, retry once if permitted. Report persistent failures with a link to the job and evidence for the cause. If CI is absent, inaccessible or still pending, say so. Only report green CI when the checks actually passed on the current revision.
 
