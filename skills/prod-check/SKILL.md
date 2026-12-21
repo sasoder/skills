@@ -13,7 +13,7 @@ Turn the pull request's verification steps into a short test plan. Include the o
 
 ## Confirm what is live
 
-Follow each affected component through its release process. If a deployment fails, report the failing step, link to the run, quote the relevant redacted error and stop. If a manual release is pending or you cannot keep watching, say what is still pending. This check does not authorize a deployment.
+Wait for each affected component to roll out. If a deployment fails, report the failing step, link to the run and quote the relevant redacted error. If a manual release is pending or you cannot keep watching, say what is still pending. This check does not authorize a deployment.
 
 Production can still serve an older version after a successful deploy. Check the running version, deployment history or published artifact for the target audience. Look for partial rollouts and later rollbacks.
 
@@ -25,7 +25,7 @@ git merge-base --is-ancestor "$landed" "$live"
 
 Exit status 0 confirms ancestry, 1 means the landed commit is absent from that history, and other errors leave the comparison unresolved. For releases built from cherry-picks or other rewritten history, use release records that map the change to the live artifact. Check for subsequent reverts even when ancestry matches.
 
-If the change has not reached the test audience, report that rollout state. If you cannot establish which version is live, report the gap. In either case, do not attribute observed behavior to the new release.
+For each test, confirm that all the components it depends on reached the test audience. If any failed to deploy, are still rolling out or have an unknown version, mark that test blocked and explain why. Continue with independent tests on confirmed releases.
 
 ## Test like a user
 
